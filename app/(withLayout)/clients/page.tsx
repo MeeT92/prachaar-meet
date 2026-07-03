@@ -12,7 +12,7 @@ import { useDeleteClient } from "@/app/hooks/useDeleteClient";
 import type { Client, ClientFormValues } from "@/app/types/client";
 
 export default function ClientsPage() {
-  const { data: clients = [], isLoading, isError, error } = useClients(); //data fetch(get api)
+  const { data: clients = [], isError, error } = useClients(); //data fetch(get api)
   const { mutate: createClient, isPending: isCreating } = useCreateClient();
   const { mutate: updateClient, isPending: isUpdating } = useUpdateClient(); //update(put/patch api)
   const { mutate: deleteClientMutation, isPending: isDeleting } =

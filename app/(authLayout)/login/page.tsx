@@ -36,12 +36,12 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
-    clearErrors,
     reset,
     setValue,
     formState: { errors },
   } = useForm<LoginFormInputs>({
     defaultValues: { email: "", mobile: "", password: "" },
+    shouldUnregister: true,
   });
 
   //Helper Functions
@@ -49,7 +49,6 @@ export default function LoginPage() {
     reset({ email: "", mobile: "", password: "" });
     setPasswordValue("");
     setShowPassword(false);
-    clearErrors();
   };
 
   // Tab change handler
@@ -148,8 +147,10 @@ export default function LoginPage() {
               loginMode={loginMode}
               showPassword={showPassword}
               setShowPassword={setShowPassword}
-              passwordValue={passwordValue}
               setValue={setValue}
+              passwordValue={passwordValue}
+              setPasswordValue={setPasswordValue}
+              activeTab={activeTab}
             />
 
             {/* Action Buttons */}

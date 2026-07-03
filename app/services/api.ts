@@ -4,10 +4,7 @@ import { store } from "@/app/store/store";
 const baseURL = process.env.NEXT_PUBLIC_API_URL;
 
 if (!baseURL) {
-  throw new Error(
-    "❌ NEXT_PUBLIC_API_URL is not defined!\n" +
-      ".env.local file banavo ane NEXT_PUBLIC_API_URL set karo.",
-  );
+  throw new Error("❌ NEXT_PUBLIC_API_URL is not defined!\n");
 }
 
 const getToken = (): string => {

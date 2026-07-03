@@ -47,18 +47,22 @@ const getTokenFromResponse = (responseData: unknown): string => {
 export const loginWithPassword = async (
   payload: LoginPayload,
 ): Promise<string> => {
-  console.log("[Auth Service] loginWithPassword called", {
-    identifier: payload.identifier,
-    loginType: payload.loginType,
-    hasPassword: Boolean(payload.password),
+  const cleanIdentifier = (payload.identifier || "").trim();
+  const cleanPassword = (payload.password || "").trim();
+
+  console.log("[Auth Service] loginWithPassword payload check", {
+    cleanIdentifier,
+    cleanPassword,
+    isDummy: isDummyIdentifier(cleanIdentifier),
+    passwordMatch: cleanPassword === DUMMY_AUTH.password,
   });
 
   if (
-    isDummyIdentifier(payload.identifier) &&
-    payload.password === DUMMY_AUTH.password
+    isDummyIdentifier(cleanIdentifier) &&
+    cleanPassword === DUMMY_AUTH.password
   ) {
     console.log("[Auth Service] dummy password login success");
-    return createDummyToken(payload.identifier);
+    return createDummyToken(cleanIdentifier);
   }
 
   const response = await api.post(API_ENDPOINTS.auth.login, payload);

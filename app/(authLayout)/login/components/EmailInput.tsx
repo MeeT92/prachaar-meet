@@ -79,10 +79,6 @@ export default function EmailInput({
             value: /^[0-9]{10}$/,
             message: "Mobile No. must contain only 10 digits",
           },
-          onChange: (e) => {
-            const digitsOnly = e.target.value.replace(/\D/g, "").slice(0, 10);
-            setValue("mobile", digitsOnly, { shouldValidate: true });
-          },
         })}
       />
 

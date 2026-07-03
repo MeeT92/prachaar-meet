@@ -1,4 +1,6 @@
 import { UseFormRegister, FieldErrors, UseFormSetValue } from "react-hook-form";
+import { useState } from "react";
+import ForgotPasswordModal from "@/app/(authLayout)/login/components/ForgotPasswordModal";
 
 type LoginFormInputs = {
   email?: string;
@@ -8,14 +10,18 @@ type LoginFormInputs = {
 
 type LoginMode = "password" | "otp";
 
+type Tab = "email" | "mobile";
+
 type PasswordInputProps = {
   register: UseFormRegister<LoginFormInputs>;
   errors: FieldErrors<LoginFormInputs>;
   loginMode: LoginMode;
   showPassword: boolean;
   setShowPassword: (value: boolean) => void;
-  passwordValue: string;
   setValue: UseFormSetValue<LoginFormInputs>;
+  passwordValue: string;
+  setPasswordValue: (v: string) => void;
+  activeTab: Tab;
 };
 
 export default function PasswordInput({
@@ -24,9 +30,13 @@ export default function PasswordInput({
   loginMode,
   showPassword,
   setShowPassword,
-  passwordValue,
   setValue,
+  passwordValue,
+  setPasswordValue,
+  activeTab,
 }: PasswordInputProps) {
+  const [isForgotOpen, setIsForgotOpen] = useState(false);
+
   if (loginMode !== "password") return null;
 
   return (
@@ -44,10 +54,12 @@ export default function PasswordInput({
           className="w-full border-b border-gray-300 py-2.5 pr-10 text-sm text-gray-900 outline-none transition focus:border-teal-600"
           {...register("password", {
             required: "Password is required",
-            onChange: (e) => {
-              setValue("password", e.target.value, { shouldValidate: true });
-            },
           })}
+          onChange={(e) => {
+            const val = e.target.value;
+            setPasswordValue(val);
+            setValue("password", val, { shouldValidate: true });
+          }}
         />
 
         {/* Show/Hide Password Button — eye icon */}
@@ -105,12 +117,20 @@ export default function PasswordInput({
       <div className="mt-3 flex justify-end">
         <button
           type="button"
-          onClick={() => alert("Forgot password?")}
+          onClick={() => setIsForgotOpen(true)}
           className="text-xs font-semibold text-teal-600 hover:underline"
         >
           Forgot password?
         </button>
       </div>
+
+      {/* Forgot Password Modal */}
+      <ForgotPasswordModal
+        isOpen={isForgotOpen}
+        onClose={() => setIsForgotOpen(false)}
+        activeTab={activeTab}
+      />
     </div>
   );
 }
+

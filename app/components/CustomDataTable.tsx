@@ -63,7 +63,6 @@ export default function CustomDataTable({
   // Helper to render cell value
   const renderCell = (item: any, column: any) => {
     if (column.cell) {
-      // Mimic TanStack table's row object for compatibility
       return column.cell({ row: { original: item } });
     }
     const key = column.key || column.accessorKey;

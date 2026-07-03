@@ -1,10 +1,7 @@
 import axios from "axios";
 
 export const getApiErrorMessage = (error: unknown, fallback: string) => {
-  if (error instanceof Error && error.message) {
-    return error.message;
-  }
-
+  // AxiosError check FIRST — because AxiosError extends Error
   if (axios.isAxiosError(error)) {
     const status = error.response?.status;
     const responseData = error.response?.data as
@@ -24,12 +21,16 @@ export const getApiErrorMessage = (error: unknown, fallback: string) => {
       return responseData.error;
     }
 
-    if (status === 404) {
-      return "API endpoint not found. Check apiEndpoints.ts";
+    if (status === 400) {
+      return "Invalid request. Please check your input.";
     }
 
     if (status === 401) {
       return "Invalid credentials or unauthorized request";
+    }
+
+    if (status === 404) {
+      return "API endpoint not found. Check apiEndpoints.ts";
     }
 
     if (status === 500) {
@@ -39,6 +40,11 @@ export const getApiErrorMessage = (error: unknown, fallback: string) => {
     if (error.code === "ERR_NETWORK") {
       return "Cannot connect to API server. Check NEXT_PUBLIC_API_BASE_URL";
     }
+  }
+
+  // Generic Error fallback
+  if (error instanceof Error && error.message) {
+    return error.message;
   }
 
   return fallback;
